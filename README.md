@@ -6,7 +6,7 @@ This repository documentation is a starting point. The startup commands below de
 
 ## Local setup
 
-Prerequisites are Java 21, Docker with Compose, and a Node.js version compatible with the Angular version pinned in the frontend. The planned repository includes a Maven wrapper, a root `compose.yaml` with service `db`, and an Angular dev proxy for `/api`.
+Prerequisites are Java 25, Docker with Compose, and a Node.js version compatible with the Angular version pinned in the frontend. The planned repository includes a Maven wrapper, a root `compose.yaml` with service `db`, and an Angular dev proxy for `/api`.
 
 From the repository root, start PostgreSQL and the backend:
 
@@ -24,7 +24,7 @@ npm ci
 npm start
 ```
 
-Open http://localhost:4200. The proxy forwards API calls to port 8080. On Windows, use `mvnw.cmd` from the backend directory. Before submission, add the actual demo credentials here and confirm the demo profile starts with synthetic accounts only.
+Open <http://localhost:4200>. The proxy forwards API calls to port 8081. On Windows, use `mvnw.cmd` from the backend directory. Before submission, add the actual demo credentials here and confirm the demo profile starts with synthetic accounts only.
 
 ## Demo
 
