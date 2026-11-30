@@ -1,0 +1,18 @@
+@if (claims().length) {
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Reference</th><th scope="col">Type</th><th scope="col">Incident date</th><th scope="col">Status</th>
+      @if (pickup()) { <th scope="col">Action</th> }
+    </tr></thead>
+    <tbody>
+      @for (claim of claims(); track claim.id) {
+        <tr>
+          <td><a [routerLink]="['/claims', claim.id]">{{ claim.reference }}</a></td>
+          <td>{{ claim.type | titlecase }}</td><td>{{ claim.date }}</td>
+          <td><span class="status" [attr.data-status]="claim.status">{{ statusLabel(claim) }}</span></td>
+          @if (pickup()) { <td><button mat-stroked-button (click)="assign(claim)">Pick up</button></td> }
+        </tr>
+      }
+    </tbody>
+  </table></div>
+} @else { <p class="empty">{{ empty() }}</p> }
+@if (error()) { <p role="alert" class="error">{{ error() }}</p> }

@@ -1,0 +1,21 @@
+<a class="back" routerLink="/claims">← My claims</a>
+<h1>Submit a claim</h1>
+<mat-card appearance="outlined" class="panel form-card">
+  <form #form="ngForm" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline"><mat-label>Claim type</mat-label>
+      <mat-select name="type" [(ngModel)]="incident.type" required>
+        <mat-option value="MOTOR">Motor</mat-option><mat-option value="PROPERTY">Property</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Incident date</mat-label>
+      <input matInput type="date" name="date" [(ngModel)]="incident.date" [max]="today" required>
+    </mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>What happened?</mat-label>
+      <textarea matInput name="description" rows="5" [(ngModel)]="incident.description" maxlength="2000" required></textarea>
+    </mat-form-field>
+    @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+    <div class="actions"><a mat-button routerLink="/claims">Cancel</a>
+      <button mat-flat-button type="submit" [disabled]="busy() || form.invalid || !incident.description.trim()">Submit claim</button>
+    </div>
+  </form>
+</mat-card>

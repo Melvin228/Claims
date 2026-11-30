@@ -1,0 +1,10 @@
+<mat-card appearance="outlined" class="login panel">
+  <h1>Sign in</h1>
+  <p class="muted">Choose a demo account to explore the claims workflow.</p>
+  <mat-button-toggle-group [(ngModel)]="role" aria-label="Demo role">
+    <mat-button-toggle value="CLAIMANT">Claimant</mat-button-toggle>
+    <mat-button-toggle value="CLAIMS_STAFF">Claims staff</mat-button-toggle>
+  </mat-button-toggle-group>
+  <button mat-flat-button (click)="enter()" [disabled]="busy()">Continue as {{ role === 'CLAIMANT' ? 'claimant' : 'claims staff' }}</button>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+</mat-card>

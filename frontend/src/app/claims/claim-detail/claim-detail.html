@@ -1,0 +1,80 @@
+<a class="back" [routerLink]="staff() ? '/staff' : '/claims'">← {{ staff() ? 'Staff dashboard' : 'My claims' }}</a>
+@if (loading()) {
+<p role="status">Loading claim…</p>
+} @else if (loadError()) {
+<p class="error" role="alert">{{ loadError() }}</p>
+} @else if (claim(); as item) {
+<div class="page-heading">
+  <h1>{{ item.reference }}</h1>
+  <span class="status" [attr.data-status]="item.status">{{ !staff() && item.status === 'SUBMITTED' ? 'Submitted' :
+    labels[item.status] }}</span>
+</div>
+<div class="detail-grid">
+  <mat-card appearance="outlined" class="panel">
+    <h2>Incident details</h2>
+    <dl class="facts">
+      <div>
+        <dt>Type</dt>
+        <dd>{{ item.type | titlecase }}</dd>
+      </div>
+      <div>
+        <dt>Incident date</dt>
+        <dd>{{ item.date }}</dd>
+      </div>
+    </dl>
+    <p class="description">{{ item.description }}</p>
+    @if (store.user()?.role === 'CLAIMANT' && item.status === 'AWAITING_INFORMATION') {
+    @if (openRequest(); as request) {
+    <h3>Information requested</h3>
+    <p class="description">{{ request.details }}</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Additional information</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="answer" maxlength="2000"></textarea>
+    </mat-form-field>
+
+    <button type="button" mat-flat-button (click)="provideInformation(item, request.id)"
+      [disabled]="!answer.trim() || sendingAnswer()">
+      Send information
+    </button>
+    }
+    }
+    @if (staff() && item.status === 'SUBMITTED') {
+    <button mat-flat-button (click)="assign(item)">Pick up claim</button>
+    }
+    @if (staff() && item.officer === store.user()?.id && item.status === 'UNDER_REVIEW') {
+    <mat-form-field appearance="outline">
+      <mat-label>Information needed from claimant</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="question" maxlength="2000"></textarea>
+    </mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Decision notes (required for rejection)</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="reason" maxlength="2000"></textarea>
+    </mat-form-field>
+    <div class="actions"><button mat-stroked-button (click)="decide(item, 'REJECTED')"
+        [disabled]="!reason.trim()">Reject</button>
+      <button mat-flat-button (click)="decide(item, 'APPROVED')">Approve</button>
+
+      <button type="button" mat-stroked-button (click)="requestInformation(item)"
+        [disabled]="!question.trim() || requestingInformation()">
+        Request information
+      </button>
+    </div>
+    }
+    @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+  </mat-card>
+  <mat-card appearance="outlined" class="panel">
+    <h2>Claim history</h2>
+    <ol class="timeline">
+      @for (event of item.history; track $index) {
+      <li><strong>{{ event.text }}</strong><time [attr.datetime]="event.at">{{ event.at | date:'mediumDate':'UTC'
+          }}</time>
+        @if (event.details) { <p class="description">{{ event.details }}</p> }
+      </li>
+      }
+    </ol>
+  </mat-card>
+</div>
+} @else {
+<h1>Claim unavailable</h1>
+<p>Check the reference or return to your claims.</p>
+}

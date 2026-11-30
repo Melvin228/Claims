@@ -1,0 +1,18 @@
+<h1>Staff dashboard</h1>
+<mat-card appearance="outlined" class="panel chart">
+  <h2>Claim status</h2>
+  <dl>
+    @for (bar of bars(); track bar.label) {
+      <div class="chart-row">
+        <dt>{{ bar.label }}</dt>
+        <dd><span class="track" aria-hidden="true"><span [style.width.%]="bar.percent"></span></span><b>{{ bar.count }}</b></dd>
+      </div>
+    }
+  </dl>
+</mat-card>
+<section class="queue"><h2>Unassigned queue</h2>
+  <mat-card appearance="outlined"><app-claim-table [claims]="queue()" [pickup]="true" empty="All claims have been picked up." /></mat-card>
+</section>
+<section class="queue"><h2>My assigned claims</h2>
+  <mat-card appearance="outlined"><app-claim-table [claims]="assigned()" empty="You have no assigned claims yet." /></mat-card>
+</section>
